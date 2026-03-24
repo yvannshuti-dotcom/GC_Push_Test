@@ -52,6 +52,38 @@ class AppColors {
   static const Color glassBorder  = Color(0x40FFFFFF); // 25 %
   static const Color glassOverlay = Color(0x14FFFFFF); //  8 %
 
+  // ── Landing palette: Navy scale ─────────────────────────────────────────────
+  static const Color navy50  = Color(0xFFEEF3F8);
+  static const Color navy100 = Color(0xFFD5E0ED);
+  static const Color navy200 = Color(0xFFA8BFD6);
+  static const Color navy300 = Color(0xFF7A9DBF);
+  static const Color navy400 = Color(0xFF4D7CA8);
+  static const Color navy500 = Color(0xFF264567);
+  static const Color navy600 = Color(0xFF1F3A57);
+  static const Color navy700 = Color(0xFF182E47);
+  static const Color navy800 = Color(0xFF111F32);
+  static const Color navy900 = Color(0xFF0B1520);
+  static const Color navy950 = Color(0xFF060C14);
+
+  // ── Landing palette: Sand scale ────────────────────────────────────────────
+  static const Color sand50  = Color(0xFFFDFBF7);
+  static const Color sand100 = Color(0xFFF9F3E8);
+  static const Color sand200 = Color(0xFFF0E2C8);
+  static const Color sand300 = Color(0xFFE4CCA0);
+  static const Color sand400 = Color(0xFFD4B06E);
+  static const Color sand500 = Color(0xFFC49A4C);
+  static const Color sand600 = Color(0xFFA67D38);
+  static const Color sand700 = Color(0xFF86632C);
+
+  // ── Landing palette: Sage scale ────────────────────────────────────────────
+  static const Color sage50  = Color(0xFFF0F5F4);
+  static const Color sage100 = Color(0xFFD9E8E4);
+  static const Color sage200 = Color(0xFFB3D1C9);
+  static const Color sage300 = Color(0xFF8AB8AC);
+  static const Color sage400 = Color(0xFF6A9F92);
+  static const Color sage500 = Color(0xFF4E8577);
+  static const Color sage600 = Color(0xFF3D6B5F);
+
   // ── Gradients ────────────────────────────────────────────────────────────────
   static const LinearGradient primaryGradient = LinearGradient(
     begin: Alignment.topLeft,

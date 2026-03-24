@@ -2,18 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'package:gc_employee_app/theme/app_theme.dart';
-import 'package:gc_employee_app/theme/app_colors.dart';
-import 'package:gc_employee_app/widgets/app_bottom_nav.dart';
-
-import 'package:gc_employee_app/screens/home_dashboard_screen.dart';
-import 'package:gc_employee_app/screens/travel_budget_screen.dart';
-import 'package:gc_employee_app/screens/travel_request_screen.dart';
-import 'package:gc_employee_app/screens/expense_submission_screen.dart';
-import 'package:gc_employee_app/screens/my_devices_screen.dart';
-import 'package:gc_employee_app/screens/it_support_screen.dart';
-import 'package:gc_employee_app/screens/employee_profile_screen.dart';
-import 'package:gc_employee_app/screens/communications_screen.dart';
-import 'package:gc_employee_app/screens/manager_approval_screen.dart';
+import 'package:gc_employee_app/screens/landing/landing_flow.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,7 +10,7 @@ void main() {
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: Brightness.dark,
-      systemNavigationBarColor: Colors.white,
+      systemNavigationBarColor: Color(0xFFEAE5DC),
       systemNavigationBarIconBrightness: Brightness.dark,
     ),
   );
@@ -40,90 +29,45 @@ class GcEmployeeApp extends StatelessWidget {
       title: 'GC Employee',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
-      home: const AppShell(),
+      home: const _AppEntry(),
     );
   }
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-//  App shell — hosts the bottom nav and the five tab bodies
+//  Entry point: shows Landing flow, then transitions to main app
 // ─────────────────────────────────────────────────────────────────────────────
-class AppShell extends StatefulWidget {
-  const AppShell({super.key});
+class _AppEntry extends StatefulWidget {
+  const _AppEntry();
 
   @override
-  State<AppShell> createState() => _AppShellState();
+  State<_AppEntry> createState() => _AppEntryState();
 }
 
-class _AppShellState extends State<AppShell> {
-  int _tab = 0;
+class _AppEntryState extends State<_AppEntry> {
+  bool _showLanding = true;
 
-  void _setTab(int i) => setState(() => _tab = i);
-
-  /// Push a full-screen route over the shell with a slide+fade transition.
-  void _push(Widget screen) {
-    Navigator.of(context).push(
-      PageRouteBuilder(
-        pageBuilder: (_, __, ___) => screen,
-        transitionsBuilder: (_, animation, __, child) {
-          final slide = Tween<Offset>(
-            begin: const Offset(1.0, 0.0),
-            end: Offset.zero,
-          ).animate(CurvedAnimation(parent: animation, curve: Curves.easeOutCubic));
-
-          final fade = Tween<double>(begin: 0.85, end: 1.0).animate(animation);
-
-          return SlideTransition(
-            position: slide,
-            child: FadeTransition(opacity: fade, child: child),
-          );
-        },
-        transitionDuration: const Duration(milliseconds: 380),
+  void _onLandingComplete() {
+    SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.dark,
+        systemNavigationBarColor: Colors.white,
+        systemNavigationBarIconBrightness: Brightness.dark,
       ),
     );
+    setState(() => _showLanding = false);
   }
-
-  // ---------------------------------------------------------------------------
-  //  Tab bodies — kept alive with IndexedStack
-  // ---------------------------------------------------------------------------
-  late final List<Widget> _tabs = [
-    // 0 – Home Dashboard
-    HomeDashboardScreen(
-      onNavigateToProfile: () => _push(const EmployeeProfileScreen()),
-      onNavigateToLeave: () => _push(const EmployeeProfileScreen()),
-      onNavigateToTravel: () => _setTab(1),
-      onNavigateToExpenses: () => _setTab(2),
-      onNavigateToTickets: () => _setTab(4),
-      onNavigateToApprovals: () => _push(const ManagerApprovalScreen()),
-      onNavigateToAnnouncements: () => _push(const CommunicationsScreen()),
-    ),
-
-    // 1 – Travel Budget (with FAB to open Travel Request wizard)
-    TravelBudgetScreen(
-      onSubmitRequest: () => _push(const TravelRequestScreen()),
-    ),
-
-    // 2 – Expense Submission
-    const ExpenseSubmissionScreen(),
-
-    // 3 – My Devices
-    const MyDevicesScreen(),
-
-    // 4 – IT Support (includes ticket submission + history)
-    const ItSupportScreen(),
-  ];
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: IndexedStack(
-        index: _tab,
-        children: _tabs,
-      ),
-      bottomNavigationBar: AppBottomNav(
-        currentIndex: _tab,
-        onTap: _setTab,
+    if (_showLanding) {
+      return LandingFlow(onComplete: _onLandingComplete);
+    }
+    // Placeholder — main app screens will be added here
+    return const Scaffold(
+      body: Center(
+        child: Text('Home Dashboard — Coming Soon'),
       ),
     );
   }
